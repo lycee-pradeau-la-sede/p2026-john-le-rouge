@@ -1,10 +1,11 @@
-# Publie le jeu sur GitHub Pages depuis la branche par défaut, seulement si les tests sont verts.
-# Réglage à faire une fois : Settings, Pages, Source = GitHub Actions.
+# Publie le jeu sur GitHub Pages à chaque push sur la branche par défaut, tests verts ou non (les tests tournent à part, workflow Tests).
+# Réglage à faire une fois : Settings, Pages, Source = GitHub Actions (le script creer-depot-groupe.sh le fait).
 name: Pages
 
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,11 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  tests:
-    uses: ./.github/workflows/tests.yml
-
   deploy:
-    needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

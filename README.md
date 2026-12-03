@@ -58,7 +58,7 @@ Compare `attendu` et `obtenu` caractère par caractère. Corrige `js/moteur.js`,
 5. Ouvre une **pull request** de ta branche vers `main` (onglet Pull requests, bouton New pull request).
 6. Un **autre binôme** relit ta pull request et laisse ses remarques. Tu corriges sur la même branche, les tests repartent tout seuls.
 7. Tests verts et relecture approuvée : tu **fusionnes** (bouton Merge pull request).
-8. Sur `main`, le workflow **Pages** relance les tests puis publie ton jeu sur **GitHub Pages** (onglet Actions, workflow Pages, pour trouver l'adresse). Le jeu n'est publié que si tous les tests sont verts.
+8. Sur `main`, le workflow **Pages** publie ton jeu sur **GitHub Pages** (onglet Actions, workflow Pages, pour trouver l'adresse). Il est publié même si des tests sont rouges : les tests servent à toi, pas à la publication.
 
 ## 5. Jouer
 
