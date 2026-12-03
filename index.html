@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le donjon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Le donjon</h1>
+    <p>Joue à la souris ou avec les touches 1, 2, 3, 4 (ou A, B, C, D).</p>
+  </header>
+  <main>
+    <section aria-labelledby="titre-salle">
+      <h2 id="titre-salle"></h2>
+      <p id="texte-salle"></p>
+      <div id="choix" class="choix"></div>
+    </section>
+    <aside>
+      <h2>Ton héros</h2>
+      <p id="fiche-heros"></p>
+      <p id="fiche-monstre"></p>
+      <p>Inventaire : <span id="inventaire"></span></p>
+      <h2>Journal</h2>
+      <ol id="journal" aria-live="polite"></ol>
+    </aside>
+  </main>
+  <script src="js/moteur.js"></script>
+  <script src="js/donnees.js"></script>
+  <script src="js/affichage.js"></script>
+</body>
+</html>
