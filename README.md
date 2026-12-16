@@ -63,3 +63,5 @@ Compare `attendu` et `obtenu` caractère par caractère. Corrige `js/moteur.js`,
 ## 5. Jouer
 
 Ouvre `index.html` dans ton navigateur, ou l'adresse GitHub Pages. Chaque action se joue à la souris ou avec les touches 1, 2, 3, 4 (ou A, B, C, D).
+
+
