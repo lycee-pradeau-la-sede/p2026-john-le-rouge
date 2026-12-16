@@ -2,33 +2,76 @@
 // Écris le corps de chaque fonction (les signatures sont imposées).
 
 function presenter(perso) {
-  // renvoie une phrase
+  return `${perso.nom} : PV ${perso.pv}, attaque ${perso.attaque}, défense ${perso.defense}`;
 }
 
 function calculerDegats(attaque, defense) {
-  // renvoie un nombre
+  return Math.max(1, attaque - defense);
 }
 
 function estMort(perso) {
-  // renvoie vrai ou faux
+  return perso.pv <= 0;
 }
 
 function frapper(attaquant, defenseur) {
-  // fonction libre, non testée à part
+  const degats = calculerDegats(attaquant.attaque, defenseur.defense);
+  defenseur.pv = Math.max(0, defenseur.pv - degats);
+  return `${attaquant.nom} frappe ${defenseur.nom} (dégâts : ${degats}, PV restants : ${defenseur.pv})`;
 }
 
 function tourDeCombat(heros, monstre) {
-  // renvoie un tableau de phrases
+  const journal = [];
+
+  journal.push(frapper(heros, monstre));
+  if (estMort(monstre)) {
+    journal.push(`${monstre.nom} est hors de combat`);
+  } else {
+    journal.push(frapper(monstre, heros));
+    if (estMort(heros)) {
+      journal.push(`${heros.nom} est hors de combat`);
+    }
+  }
+
+  return journal;
 }
 
 function combat(heros, monstre) {
-  // renvoie { vainqueur, tours, journal }
+  const journal = [];
+  let tours = 0;
+
+  if (estMort(heros)) {
+    return { vainqueur: monstre.nom, tours, journal };
+  }
+  if (estMort(monstre)) {
+    return { vainqueur: heros.nom, tours, journal };
+  }
+
+  while (!estMort(heros) && !estMort(monstre)) {
+    const lignes = tourDeCombat(heros, monstre);
+    journal.push(...lignes);
+    tours++;
+  }
+
+  return {
+    vainqueur: estMort(monstre) ? heros.nom : monstre.nom,
+    tours,
+    journal
+  };
 }
 
 function ajouterObjet(inventaire, objet) {
-  // range l'objet (4 au plus), renvoie vrai si rangé, faux si le sac est plein
+  if (inventaire.length >= 4) {
+    return false;
+  }
+  inventaire.push(objet);
+  return true;
 }
 
 function choisir(salle, numero) {
-  // renvoie l'identifiant de la salle visée par le choix numero (1 à 4), ou null
+  if (numero < 1 || numero > 4 || !Array.isArray(salle.choix)) {
+    return null;
+  }
+
+  const choix = salle.choix[numero - 1];
+  return choix ? choix.vers : null;
 }
